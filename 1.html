@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wiki de Riveroff</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff003c">
+
+<style>
+body{
+  margin:0;
+  font-family:"Courier New", monospace;
+  background:#020202;
+  color:#eaeaea;
+}
+
+/* VHS */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.03),
+    rgba(255,255,255,0.03) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events:none;
+}
+
+header{
+  padding:20px;
+  text-align:center;
+  border-bottom:2px solid #ff003c;
+}
+
+h1{
+  color:#ff003c;
+  text-shadow:0 0 10px #ff003c;
+}
+
+/* ABAS */
+.tabs{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  padding:12px;
+  border-bottom:1px solid #333;
+}
+
+.tabs button{
+  background:#000;
+  color:#ff003c;
+  border:1px solid #ff003c;
+  padding:6px 14px;
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.tabs button.active{
+  background:#ff003c;
+  color:#000;
+}
+
+/* CONTEÚDO */
+section{
+  max-width:900px;
+  margin:auto;
+  padding:25px 20px;
+  display:none;
+}
+section.active{display:block}
+
+.card{
+  background:#0b0b0b;
+  border:1px solid #333;
+  border-radius:10px;
+  padding:15px;
+  margin:12px 0;
+  cursor:pointer;
+}
+
+.card h3{color:#ff003c}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.95);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.modalContent{
+  background:#0b0b0b;
+  border:2px solid #ff003c;
+  padding:20px;
+  max-width:420px;
+}
+
+.label{
+  font-size:12px;
+  color:#aaa;
+  margin-bottom:6px;
+}
+
+.threat{
+  color:#ff5c5c;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Wiki de Riveroff</h1>
+  <p>Arquivos classificados</p>
+</header>
+
+<div class="tabs">
+  <button class="active" onclick="openTab('criancas',this)">Crianças</button>
+  <button onclick="openTab('adolescentes',this)">Adolescentes</button>
+  <button onclick="openTab('entidades',this)">Entidades</button>
+  <button onclick="openTab('eventos',this)">Eventos</button>
+</div>
+
+<!-- CRIANÇAS -->
+<section id="criancas" class="active">
+  <div class="card" onclick="openFicha('Toast','CR-01','11','Descontraído e observador.')"><h3>Toast</h3></div>
+  <div class="card" onclick="openFicha('Ginger','CR-02','10','Silenciosa e introspectiva.')"><h3>Ginger</h3></div>
+  <div class="card" onclick="openFicha('Kay','CR-03','12','Curioso e criativo.')"><h3>Kay</h3></div>
+  <div class="card" onclick="openFicha('Luck','CR-04','11','Sensível e intuitivo.')"><h3>Luck</h3></div>
+  <div class="card" onclick="openFicha('Noshi','CR-05','12','Protetor e desconfiado.')"><h3>Noshi</h3></div>
+</section>
+
+<!-- ADOLESCENTES -->
+<section id="adolescentes">
+  <div class="card" onclick="openFicha('Bread','AD-01','16','Impulsivo e confiante.')"><h3>Bread</h3></div>
+  <div class="card" onclick="openFicha('Amber','AD-02','17','Intensa e determinada.')"><h3>Amber</h3></div>
+</section>
+
+<!-- ENTIDADES -->
+<section id="entidades">
+  <div class="card" onclick="openFicha('Rastejador de Quitina','EN-01','?','Criatura insetoide veloz.','Alto')"><h3>Rastejador de Quitina</h3></div>
+  <div class="card" onclick="openFicha('Observador Larval','EN-02','?','Entidade de vigilância.','Médio')"><h3>Observador Larval</h3></div>
+  <div class="card" onclick="openFicha('Entomante','EN-00','Indeterminada','Entidade superior da dimensão.','Extremo')"><h3>Entomante</h3></div>
+</section>
+
+<!-- EVENTOS -->
+<section id="eventos">
+  <div class="card"><h3>1910</h3><p>Primeiros desaparecimentos.</p></div>
+  <div class="card"><h3>1920</h3><p>Insetos anômalos registrados.</p></div>
+  <div class="card"><h3>1930</h3><p>Estruturas seladas.</p></div>
+  <div class="card"><h3>1940</h3><p>Experimentos interrompidos.</p></div>
+  <div class="card"><h3>1950</h3><p>Fundação moderna de Riveroff.</p></div>
+  <div class="card"><h3>1960</h3><p>Falhas elétricas recorrentes.</p></div>
+  <div class="card"><h3>1970</h3><p>Primeiros portais instáveis.</p></div>
+  <div class="card"><h3>1980</h3><p>A Noite da Escola.</p></div>
+  <div class="card"><h3>Atual</h3><p>Atividade crescente do Entomante.</p></div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="closeFicha()">
+  <div class="modalContent" onclick="event.stopPropagation()">
+    <h3 id="fNome"></h3>
+    <div class="label" id="fId"></div>
+    <div class="label" id="fIdade"></div>
+    <div class="label threat" id="fThreat"></div>
+    <p id="fDesc"></p>
+    <p style="font-size:12px;color:#777">Toque fora para fechar</p>
+  </div>
+</div>
+
+<script>
+function openTab(id,btn){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function openFicha(nome,id,idade,desc,threat){
+  fNome.innerText = nome;
+  fId.innerText = "ID: " + id;
+  fIdade.innerText = "Idade: " + idade;
+  fDesc.innerText = desc;
+  fThreat.innerText = threat ? "Nível de ameaça: " + threat : "";
+  modal.style.display="flex";
+}
+
+function closeFicha(){
+  modal.style.display="none";
+}
+
+/* SERVICE WORKER */
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
+
+</body>
+</html>
